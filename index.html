@@ -10,6 +10,17 @@
 <body>
 <div id="root"></div>
 <noscript>This system needs JavaScript.</noscript>
+<script>
+/* static demo build: no server here, so the app keeps its data in this browser */
+(function () {
+  var f = window.fetch;
+  window.fetch = function (u, o) {
+    var isPost = o && String(o.method || '').toUpperCase() === 'POST';
+    if (String(u).indexOf('api/state') >= 0 && !isPost) return Promise.reject(new Error('static'));
+    return f.apply(this, arguments);
+  };
+})();
+</script>
 <script type="module">
   import { mountApp } from './app.js';
   mountApp(document.getElementById('root'));
